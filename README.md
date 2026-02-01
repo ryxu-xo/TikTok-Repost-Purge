@@ -14,6 +14,10 @@ A sophisticated browser extension that automates the removal of reposted videos 
 - **Smart Repost Detection**: Triple-verification system (aria-pressed, color, SVG fill) with OR logic
 - **Intelligent Video Identification**: Extracts actual video captions, filters out UI text
 - **Real-time Progress Tracking**: Live stats including session count, total removed, and last active time
+- **Pause/Resume Control**: Pause the purge at any time and resume when ready
+- **Export History**: Download your complete removal history as CSV
+- **Keyboard Shortcuts**: Control the extension without clicking (Ctrl+Shift+P, S, E)
+- **Multi-language Support**: Toggle between English and Filipino
 - **Auto-Recovery**: Detects extension reloads and prompts user to refresh page
 
 ### 🛡️ Safety & Anti-Detection
@@ -34,6 +38,7 @@ A sophisticated browser extension that automates the removal of reposted videos 
 ### 🎨 TikTok-Themed Modern UI
 - **Official TikTok Colors**: Black background with cyan (#00f2ea) and pink (#fe2c55) accents
 - **User Profile Display**: Shows your TikTok username with gradient avatar in header
+- **Language Toggle**: Switch between English and Filipino (EN/FIL button in top-right)
 - **Comprehensive Stats Card**: 
   - Account Status (Unlimited/Free/Limited)
   - Deletions Today (X/50)
@@ -42,9 +47,10 @@ A sophisticated browser extension that automates the removal of reposted videos 
   - **Last Active** (shows "5m ago", "2h ago", etc.)
 - **Interactive Collapsible Sections**:
   - 📖 **How It Works** - Step-by-step usage guide
-  - 💡 **Tips & Tricks** - 6 helpful tips including whitelist info, troubleshooting
+  - 💡 **Tips & Tricks** - 7 helpful tips including shortcuts, whitelist info, troubleshooting
 - **Animated Progress Bar**: TikTok gradient (pink→cyan) with pulsing effect
 - **Live Activity Log**: Real-time video titles and removal status
+- **Control Buttons**: Start, Pause/Resume, Stop, and Export History
 - **Auto-sizing Popup**: No unnecessary scrolling or blank space
 
 ---
@@ -124,14 +130,46 @@ A sophisticated browser extension that automates the removal of reposted videos 
 - **Last Active**: Time since last purge
 
 ### Step 6: Emergency Stop (If Needed)
-- Click **"🛑 Emergency Stop"** to halt gracefully
-- Finishes current video then stops
+- Click **"🛑 Stop"** to halt gracefully
+- Or click **"⏸️ Pause"** to temporarily pause (can resume later)
+- Or use keyboard shortcut **Ctrl+Shift+S** to pause/resume
 - Updates all statistics before stopping
 - Safe to use at any time
 
+### Step 7: Export Your History (Optional)
+- Click **"📅 Export History"** button to download CSV
+- Or use keyboard shortcut **Ctrl+Shift+E**
+- Contains: Timestamp, Video Title, Username, Count
+- Useful for tracking what you've removed
+
 ---
 
-## ⚙️ Configuration
+## ⌨️ Keyboard Shortcuts
+
+| Shortcut | Action | Description |
+|----------|--------|-------------|
+| **Ctrl+Shift+P** | Start Purge | Begin removing reposts |
+| **Ctrl+Shift+S** | Pause/Resume | Toggle pause state |
+| **Ctrl+Shift+E** | Export History | Download removal history CSV |
+
+*Mac users: Use Command instead of Ctrl*
+
+---
+
+## 🌎 Language Support
+
+**Supported Languages:**
+- 🇬🇧 **English** (EN) - Default
+- 🇵🇭 **Filipino** (FIL) - Tagalog
+
+**How to Switch:**
+1. Click the language toggle button in top-right (shows current: EN or FIL)
+2. UI text updates instantly
+3. Your choice is saved for next time
+
+---
+
+## ⎯️ Configuration
 
 ### Customizing the Whitelist
 
@@ -226,6 +264,13 @@ const BATCH_SIZE = 50; // Videos per session (line ~330)
   - Emergency stop instructions
   - Extension reload steps
   - Progress tracking tips
+  - **NEW:** Keyboard shortcuts guide
+
+### Export History
+- **CSV Download**: Export complete removal history
+- **Includes**: Timestamp, video title, username, removal count
+- **Keyboard Shortcut**: Ctrl+Shift+E for quick export
+- **Use Cases**: Track removals, audit your activity, backup records
 
 ### Activity Log
 - Timestamped events with actual video titles
@@ -383,7 +428,7 @@ TikTok Repost Remover/
 
 ## 🎯 Roadmap
 
-### ✅ Completed (v2.0)
+### ✅ Completed (v2.1)
 - [x] Batch processing system (50 per session)
 - [x] Official API selector integration
 - [x] Total removed counter (lifetime stats)
@@ -395,15 +440,19 @@ TikTok Repost Remover/
 - [x] Fixed double-click bug
 - [x] Video title extraction
 - [x] Auto-sizing popup
+- [x] **Pause/Resume functionality**
+- [x] **Export deletion history (CSV)**
+- [x] **Keyboard shortcuts**
+- [x] **Multi-language support (English/Filipino)**
 
 ### 🚧 Planned Features
-- [ ] Export deletion history (CSV/JSON)
+- [ ] JSON export format (in addition to CSV)
 - [ ] Custom batch size in UI
-- [ ] Per-account statistics
-- [ ] Pause/Resume functionality
+- [ ] Per-account statistics dashboard
 - [ ] Whitelist management UI
-- [ ] Multi-language support (Filipino, etc.)
-- [ ] Keyboard shortcuts
+- [ ] More languages (Spanish, etc.)
+- [ ] Dark/Light theme toggle
+- [ ] Scheduled purges
 
 ---
 
@@ -432,9 +481,10 @@ Built with:
 - Custom CSS (TikTok-themed design with gradients)
 - Chrome Storage API
 - Chrome Scripting API
+- Chrome Commands API (keyboard shortcuts)
 - Official TikTok Selector API
 
-**Version**: 2.0 (February 2026)
+**Version**: 2.1 (February 2026)
 
 ---
 
@@ -445,7 +495,13 @@ This project is provided "as-is" for personal use. Feel free to modify and custo
 ---
 
 ## � Changelog
-
+### v2.1 (February 2026) - NEW!
+🎉 **Feature Update**
+- ⏸️ **Pause/Resume**: Pause purge anytime, resume when ready
+- 📅 **Export History**: Download complete removal history as CSV
+- ⌨️ **Keyboard Shortcuts**: Ctrl+Shift+P (Start), Ctrl+Shift+S (Pause), Ctrl+Shift+E (Export)
+- 🌎 **Multi-language Support**: Toggle between English and Filipino (Tagalog)
+- 🇵🇭 **Filipino Translation**: Full UI in Tagalog para sa mga Pinoy!
 ### v2.0 (February 2026)
 🎉 **Major Update**
 - ✨ Batch processing system (50 videos per session)
